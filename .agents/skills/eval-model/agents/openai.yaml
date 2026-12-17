@@ -1,0 +1,6 @@
+interface:
+  display_name: "eval_model"
+  short_description: "评估 Val 和 Test 的逐阈值检测精度、FPS 与单张推理延迟"
+  default_prompt: "$eval-model 使用同一份最佳权重评估 Val 和 Test，列出 mAP、AP50 至 AP95 每一项、FPS 和 Latency。"
+policy:
+  allow_implicit_invocation: false
