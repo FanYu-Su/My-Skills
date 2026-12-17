@@ -4,19 +4,13 @@
 | --- | --- | --- |
 | [guided-code-edits](.agents/skills/guided-code-edits/SKILL.md) | 交付可打开的完整源码文件，并逐处讲解修改 | 手动调用 |
 | [Code Simplify](.agents/skills/code-simplify/SKILL.md) | 先审查代码，再删去重复校验、无效异常处理和多余封装 | 手动调用 |
+| [eval_model](.agents/skills/eval-model/SKILL.md) | 评估 Val、Test 的 mAP、AP50 至 AP95 各项、FPS 和 Latency | 手动调用 |
 
 ## 在 Codex 中使用
 
-在本仓库打开 Codex，输入 `# My Skills
+在本仓库打开 Codex，输入美元符号 选择技能，再写本次任务。
 
-| Skill | 用途 | 调用方式 |
-| --- | --- | --- |
-| [guided-code-edits](.agents/skills/guided-code-edits/SKILL.md) | 交付可打开的完整源码文件，并逐处讲解修改 | 手动调用 |
-| [Code Simplify](.agents/skills/code-simplify/SKILL.md) | 先审查代码，再删去重复校验、无效异常处理和多余封装 | 手动调用 |
-
-## 在 Codex 中使用
-
- 选择技能，再写本次任务。
+调用示例为 `$eval-model 在 GPU 1 上用验证集最佳权重评估 SSDD 的 Val 和 Test，输出逐阈值 AP、FPS 和 Latency。`
 
 要在其他项目使用，把对应的技能目录完整复制到目标项目的 `.agents/skills/`。其中的 `agents/openai.yaml` 关闭 Codex 的自动调用，保留显式调用。
 
