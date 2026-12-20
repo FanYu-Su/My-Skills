@@ -1,11 +1,20 @@
 ---
 name: my-code-style
-description: 按用户的手写风格编写和修改 PyTorch 网络模块。适用于论文复现、注意力与特征融合模块、Encoder 变体和消融实验，尤其是用户要求按个人习惯写模型代码时。普通脚本、环境配置和无关重构不套用此风格。
+description: 按用户的手写风格编写和修改 PyTorch 网络模块。适用于论文复现、注意力与特征融合模块、Encoder 和 Decoder 变体和消融实验，尤其是用户要求按个人习惯写模型代码时。普通脚本、环境配置和无关重构不套用此风格。
 ---
 
 # MyCodeStyle
 
 先看目标文件、原版模块和调用位置，确认输入输出、特征层顺序和参数来源。让读者能从 forward 直接对照论文流程，看出每个分支做了什么、在哪里融合。用户明确指定的算法和接口优先。
+
+## 文件放在哪里
+
+先看当前项目同类文件的目录、大小写和导入方式。在 RT-DETR 项目中按职责放置新增代码。
+
+- 可复用的注意力、特征融合、查询选择等模块通常放在 `src/nn/AddModules/`。同一功能的子模块可以写在同一个文件里，复杂模块可按现有习惯组织成子目录。
+- 完整的 Decoder 或新的 Decoder 变体在 `src/zoo/rtdetr/` 下单独建文件，由它导入功能模块并组织解码流程。即使某个功能只在 Decoder 中使用，也先看它是否能独立实现。根据职责判断，类名带 Decoder 的内部组件仍可放在 AddModules。
+- 例如密度图引导查询选择的计算写在 `src/nn/AddModules/Density_Map_Guide_Query_Selection.py`，在 `src/zoo/rtdetr/DMG_decoder.py` 中用 `from src.nn.AddModules.Density_Map_Guide_Query_Selection import DMGSQ` 引入。新增入口时按需检查 `src/zoo/rtdetr/__init__.py` 的导入、类注册和配置引用。
+- 修改已有实现时保留原位置。其他项目沿用各自的模块目录与模型目录，不强建 RT-DETR 路径。
 
 ## 新写模块
 
