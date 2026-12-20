@@ -1,0 +1,4 @@
+interface:
+  display_name: "MyCodeStyle"
+  short_description: "按照我的手写习惯复现论文模块、编写网络变体和消融实验代码"
+  default_prompt: "使用 $my-code-style 按我的手写习惯实现这个 PyTorch 模块。"
