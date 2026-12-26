@@ -1,0 +1,6 @@
+interface:
+  display_name: "yaml_style"
+  short_description: "按个人习惯生成或整理 RT-DETR 配置，统一 YAML 分区、缩进和行内写法"
+  default_prompt: "$yaml_style 请按我的 YAML 格式输出本次 RT-DETR 配置，保留未要求修改的参数、路径和注释。"
+policy:
+  allow_implicit_invocation: false

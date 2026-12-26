@@ -5,6 +5,7 @@
 | [guided-code-edits](.agents/skills/guided-code-edits/SKILL.md) | 交付可打开的完整源码文件，并逐处讲解修改 | 手动调用 |
 | [Code Simplify](.agents/skills/code-simplify/SKILL.md) | 先审查代码，再删去重复校验、无效异常处理和多余封装 | 手动调用 |
 | [eval_model](.agents/skills/eval-model/SKILL.md) | 评估 Val、Test 的 mAP、AP50 至 AP95 各项、FPS 和 Latency | 手动调用 |
+| [yaml_style](.agents/skills/yaml_style/SKILL.md) | 按个人习惯生成或整理 RT-DETR YAML，统一分区、缩进和行内写法 | 手动调用 `$yaml_style` |
 | [MyCodeStyle](.agents/skills/my-code-style/SKILL.md) | 按个人手写风格编写 PyTorch 模块和模型变体 | 自动匹配或手动调用 `$my-code-style` |
 
 ## 在 Codex 中使用
